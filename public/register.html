@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — Burger Kinggg</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="auth-page" id="main" aria-labelledby="reg-title">
+    <div class="auth-card" role="region">
+      <div class="auth-top">
+        <img src="/images/logo.png" alt="Logo" class="auth-logo" />
+        <h2 id="reg-title">Create account</h2>
+        <p class="lead">Register to place orders and save your cart.</p>
+      </div>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <input id="reg-username" name="username" type="text" placeholder="Choose a username" required />
+        <input id="reg-password" name="password" type="password" placeholder="Choose a password" required />
+        <input id="reg-password2" name="password2" type="password" placeholder="Confirm password" required />
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary">Create account</button>
+          <a class="btn btn-secondary" href="/login.html" role="button">Back to login</a>
+        </div>
+        <div class="auth-error" id="reg-error" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/register.js" defer></script>
+</body>
+</html>

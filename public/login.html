@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in — Burger Kinggg</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="auth-page" id="main" aria-labelledby="auth-title">
+    <div class="auth-card" role="region">
+      <div class="auth-top">
+        <img src="/images/logo.png" alt="Logo" class="auth-logo" />
+        <h2 id="auth-title">Welcome back</h2>
+        <p class="lead">Sign in to validate and submit your order.</p>
+      </div>
+
+      <form id="login-form" autocomplete="on" class="auth-form" novalidate>
+        <input id="username" name="username" type="text" placeholder="Username" required />
+        <input id="password" name="password" type="password" placeholder="Password" required />
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary">Sign in</button>
+          <a class="btn btn-secondary" href="/" role="button">Back</a>
+        </div>
+        <div class="auth-foot">
+          <p class="small">Not registered? <a id="to-register" href="/register.html">Create an account</a></p>
+        </div>
+        <div class="auth-error" id="auth-error" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/auth.js" defer></script>
+</body>
+</html>

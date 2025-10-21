@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Burger King</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo"><h1>Burger King</h1></div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="menu" class="menu-preview">
+    <h2 class="fade-in">Our Delicious Menu</h2>
+    <div class="burger-cards">
+      <% menuItems.forEach((item, index) => { %>
+        <div class="card fade-in delay-<%= index + 1 %>">
+          <img src="<%= item.image %>" alt="<%= item.name %>">
+          <h3><%= item.name %></h3>
+          <p class="description"><%= item.description %></p>
+          <p class="price"><%= item.price %></p>
+          <button class="add-btn">Add</button>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Burger King. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

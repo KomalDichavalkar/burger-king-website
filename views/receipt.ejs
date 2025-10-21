@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Receipt</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="/images/logo.png" alt="Burger King Logo" />
+      <span>Burger King</span>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="#menu">Menu</a>
+    </nav>
+  </header>
+
+  <section class="order-section">
+    <h2>Thank you, <%= order.name %>!</h2>
+    <p>Your order has been placed successfully.</p>
+
+    <h3>Order Summary (ID: <%= order.id %>)</h3>
+    <table style="width:100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="border:1px solid #ddd; padding:8px;">Item</th>
+          <th style="border:1px solid #ddd; padding:8px;">Quantity</th>
+          <th style="border:1px solid #ddd; padding:8px;">Price (₹)</th>
+          <th style="border:1px solid #ddd; padding:8px;">Subtotal (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% order.items.forEach(item => { %>
+          <tr>
+            <td style="border:1px solid #ddd; padding:8px;"><%= item.name %></td>
+            <td style="border:1px solid #ddd; padding:8px;"><%= item.quantity %></td>
+            <td style="border:1px solid #ddd; padding:8px;"><%= item.price %></td>
+            <td style="border:1px solid #ddd; padding:8px;"><%= item.subtotal %></td>
+          </tr>
+        <% }) %>
+        <tr>
+          <td colspan="3" style="text-align:right; border:1px solid #ddd; padding:8px;"><strong>Total</strong></td>
+          <td style="border:1px solid #ddd; padding:8px;"><strong>₹<%= order.total %></strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <a href="/" class="explore-btn" style="margin-top:20px; display:inline-block;">Back to Home</a>
+  </section>
+</body>
+</html>
